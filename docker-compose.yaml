@@ -1,0 +1,11 @@
+services:
+  oom-monitor:
+    build: .
+    container_name: oom_monitor
+    restart: always
+    cap_add:
+      - SYSLOG
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
